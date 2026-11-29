@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagination</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body style="display:  flex; justify-content: center; flex-direction: column; align-items: center; gap: 5px;">
+    <table>
+        <thead>
+            <tr>
+                <th>Numbers</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbody">
+
+        </tbody>
+    </table>
+
+         <div>
+            <button id="prev">prev</button>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button id="next">next</button>
+         </div>
+    <script>
+        const tbodyEl = document.getElementById('tbody');
+        const numbers = [34,3234,234,234,25,6,464,75,75,3434,3,45,2323,234,25,6,464,75,75,3434,3,45,232354234,25,6,464,75,75,3434,3,45,2323,3434,656765,5,7545,3,54,33,43543,55,35,3535,45,345,34534,56];
+         const pageSize = 5;
+         console.log(numbers)
+         let currentPage = 1;
+         const totalPages = Math.ceil(numbers.length/pageSize);
+         function renderNumbers(){
+             tbodyEl.innerHTML = "";
+             const startIndex = (currentPage - 1) * pageSize;
+             const endIndex = startIndex + pageSize;
+             const elements = numbers.slice(startIndex,endIndex);
+             elements.forEach((number) => {
+                   const tr= document.createElement("tr");
+                   tr.innerHTML = `<td>${number}</td>`;
+                   tbodyEl.append(tr)
+             })
+
+             if(currentPage < 1){
+                  document.getElementById('prev').disabled = 1;
+             }else if(currentPage >= totalPages){
+                   document.getElementById("next").disabled = 1;
+             }
+         }
+
+         document.getElementById('prev').addEventListener('click', () => {
+              if(currentPage > 1){
+                currentPage--;
+                renderNumbers();
+              }
+         })
+
+         document.getElementById("next").addEventListener("click", () => {
+              if(currentPage < totalPages){
+                  currentPage++;
+                  renderNumbers();
+              }
+         })
+
+         renderNumbers();
+         console.log(totalPages)
+    </script>
+</body>
+</html>
