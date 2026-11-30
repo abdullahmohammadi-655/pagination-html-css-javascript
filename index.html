@@ -19,20 +19,42 @@
         </tbody>
     </table>
 
-         <div>
+         <div style="display: flex; gap: 5px;">
             <button id="prev">prev</button>
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
+             <div id="btns" style="display: flex; gap: 5px;">
+
+             </div>
             <button id="next">next</button>
          </div>
     <script>
         const tbodyEl = document.getElementById('tbody');
-        const numbers = [34,3234,234,234,25,6,464,75,75,3434,3,45,2323,234,25,6,464,75,75,3434,3,45,232354234,25,6,464,75,75,3434,3,45,2323,3434,656765,5,7545,3,54,33,43543,55,35,3535,45,345,34534,56];
+        const numbers = [34,3234,234,234,25,6,464,75,75,3434,3,45,2323,234,25,6,464,75,75,3434,3,45,232354234,25,6,464,75,75,3434,3,45,2323,3434,656765,5,7545,3,54,33,43543,55,35,3535,45,656765,5,7545,3,54,33,43543,55,35,3535,45345,34534,56];
          const pageSize = 5;
-         console.log(numbers)
          let currentPage = 1;
          const totalPages = Math.ceil(numbers.length/pageSize);
+          for(let i = 1; i<= totalPages; i++){
+              const button = document.createElement("button");
+              button.innerHTML = i;
+              document.getElementById("btns").append(button);
+              button.classList.add("element");
+              button.dataset.page = i;
+              console.log(button.dataset.page);
+              console.log(currentPage)
+              button.addEventListener("click", () => {
+                  currentPage = i;
+                //   if(currentPage === Number(button.dataset.page)){
+                //     button.classList.add("active")
+                //     renderNumbers();
+                //   }
+                document.querySelectorAll('.element').forEach((el) =>{
+                     el.classList.remove('active');
+
+                })
+                button.classList.add('active')
+                 renderNumbers();
+              })
+
+          }
          function renderNumbers(){
              tbodyEl.innerHTML = "";
              const startIndex = (currentPage - 1) * pageSize;
@@ -44,10 +66,14 @@
                    tbodyEl.append(tr)
              })
 
-             if(currentPage < 1){
+             if(currentPage <= 1){
                   document.getElementById('prev').disabled = 1;
-             }else if(currentPage >= totalPages){
-                   document.getElementById("next").disabled = 1;
+                }else if(currentPage >= totalPages){
+                    document.getElementById("next").disabled = 1;
+                }else {
+                    document.getElementById('prev').disabled = 0;
+                    document.getElementById("next").disabled = 0;
+                  
              }
          }
 
@@ -66,7 +92,7 @@
          })
 
          renderNumbers();
-         console.log(totalPages)
+         
     </script>
 </body>
 </html>
