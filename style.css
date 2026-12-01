@@ -10,3 +10,8 @@
     color: white;
     font-weight: bold;
 }
+
+.new {
+    border: 2px solid green;
+    background-color: rgba(100, 40, 21, .4);
+}

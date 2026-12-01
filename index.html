@@ -42,10 +42,10 @@
               console.log(currentPage)
               button.addEventListener("click", () => {
                   currentPage = i;
-                //   if(currentPage === Number(button.dataset.page)){
-                //     button.classList.add("active")
-                //     renderNumbers();
-                //   }
+                  if(currentPage === Number(button.dataset.page)){
+                    button.classList.add("active")
+                    renderNumbers();
+                  }
                 document.querySelectorAll('.element').forEach((el) =>{
                      el.classList.remove('active');
 
